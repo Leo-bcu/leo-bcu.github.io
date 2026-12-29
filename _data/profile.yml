@@ -25,32 +25,71 @@ wechat_prompt_zh: 添加微信时，请告诉我您的<strong>姓名</strong>和
 short_bio_text_justify: false
 short_bio: >-
   <p>
-    My research focuses on computer vision and large multimodal models. I have led key research initiatives from algorithm design and model compression to full-stack system implementation and deployment, backed by solid backend and database engineering experience.
+    <strong>Work · Pragmatic Full-Stack Builder:</strong> Focused on computer vision and multimodal LLMs, I look beyond algorithms alone to deliver end-to-end products. Proficient in Python, PyTorch, and modern vision/LLM architectures—spanning dataset curation, model compression, full-stack web &amp; database engineering, RAG/Agent R&amp;D, and cloud-edge deployment.
   </p>
   <p>
-    I thrive under pressure with a goal-oriented mindset, having led teams to multiple municipal-level competition awards. Serving as graduate class monitor sharpened my cross-functional coordination and communication skills, and I was recognized as an "Annual Honoree" by the department's Party branch.
+    <strong>Mindset · Open &amp; Action-Oriented:</strong> Grounded, self-driven, and curious about emerging technologies. I actively embrace next-gen AI-assisted workflows such as Vibe Coding, leveraging cutting-edge tools to iterate fast and turn ideas into working systems.
+  </p>
+  <p>
+    <strong>Collaboration · Candid Team Player:</strong> Direct in communication and generous with knowledge sharing. As a long-serving graduate class monitor, I bring cross-team coordination and project-delivery experience, turning collaboration into steady, reliable outcomes.
   </p>
 
 short_bio_zh: >-
   <p>
-    工作上，我是个“全栈落地派”： 研究方向为计算机视觉与多模态大模型，但不局限于算法本身，更看重从技术到产品的完整闭环。熟练掌握 Python、PyTorch 及主流视觉与大模型架构，具备从数据构建、模型轻量化压缩，到前后端交互、数据库设计、RAG/Agent 预研及云边端部署的全栈研发能力。
-  <p>
-    性格上，我是个“开放行动派”： 做事踏实、自驱力强，对新技术始终保持敏锐与开放。积极拥抱 Vibe Coding 等新一代 AI 辅助开发范式，善于借力前沿工具高效试错，快速将想法转化为实际可用的系统与产品。
-  <p>
-    社交上，我是个“坦诚协作派”： 沟通直接、乐于分享，长期担任研究生班长，具备跨团队沟通统筹与项目推进经验，习惯把协作落到实处、与伙伴稳步交付结果。
+    <strong>工作 · 务实落地派：</strong>研究方向为计算机视觉与多模态大模型，但不局限于算法本身，更看重从技术到产品的完整闭环。熟练掌握 Python、PyTorch 及主流视觉与大模型架构，具备从数据构建、模型轻量化压缩，到前后端交互、数据库设计、RAG/Agent 预研及云边端部署的全栈研发能力。
   </p>
+  <p>
+    <strong>性格 · 开放行动派：</strong>做事踏实、自驱力强，对新技术始终保持敏锐与开放。积极拥抱 Vibe Coding 等新一代 AI 辅助开发范式，善于借力前沿工具高效试错，快速将想法转化为实际可用的系统与产品。
+  </p>
+  <p>
+    <strong>社交 · 坦诚协作派：</strong>沟通直接、乐于分享，长期担任研究生班长，具备跨团队沟通统筹与项目推进经验，习惯把协作落到实处、与伙伴稳步交付结果。
+  </p>
+
+bio_pillars:
+  - icon: fas fa-layer-group
+    accent: blue
+    label: Work
+    label_zh: 工作上
+    title: Pragmatic Full-Stack Builder
+    title_zh: 务实落地派
+    desc: >-
+      Focused on computer vision and multimodal LLMs, I look beyond algorithms alone to deliver end-to-end products. Proficient in Python, PyTorch, and modern vision/LLM architectures—spanning dataset curation, model compression, full-stack web & database engineering, RAG/Agent R&D, and cloud-edge deployment.
+    desc_zh: >-
+      研究方向为计算机视觉与多模态大模型，但不局限于算法本身，更看重从技术到产品的完整闭环。熟练掌握 Python、PyTorch 及主流视觉与大模型架构，具备从数据构建、模型轻量化压缩，到前后端交互、数据库设计、RAG/Agent 预研及云边端部署的全栈研发能力。
+  - icon: fas fa-bolt
+    accent: emerald
+    label: Mindset
+    label_zh: 性格上
+    title: Open & Action-Oriented
+    title_zh: 开放行动派
+    desc: >-
+      Grounded, self-driven, and curious about emerging technologies. I actively embrace next-gen AI-assisted workflows such as Vibe Coding, leveraging cutting-edge tools to iterate fast and turn ideas into working systems.
+    desc_zh: >-
+      做事踏实、自驱力强，对新技术始终保持敏锐与开放。积极拥抱 Vibe Coding 等新一代 AI 辅助开发范式，善于借力前沿工具高效试错，快速将想法转化为实际可用的系统与产品。
+  - icon: fas fa-handshake
+    accent: amber
+    label: Collaboration
+    label_zh: 社交上
+    title: Candid Team Player
+    title_zh: 坦诚协作派
+    desc: >-
+      Direct in communication and generous with knowledge sharing. As a long-serving graduate class monitor, I bring cross-team coordination and project-delivery experience, turning collaboration into steady, reliable outcomes.
+    desc_zh: >-
+      沟通直接、乐于分享，长期担任研究生班长，具备跨团队沟通统筹与项目推进经验，习惯把协作落到实处、与伙伴稳步交付结果。
 
 bio_tags:
   - en: Computer Vision
     zh: 计算机视觉
   - en: Multimodal LLMs
     zh: 多模态大模型
+  - en: RAG / Agent
+    zh: RAG / Agent
   - en: Algorithm Engineering
     zh: 算法工程
   - en: Full-Stack Systems
     zh: 全栈系统研发
 
-seeking: "Currently seeking AI Development / Algorithm Engineering internships. Feel free to reach out!"
+seeking: "Currently seeking Full-Stack / Algorithm Engineering internships. Feel free to reach out!"
 seeking_zh: "目前正在寻找全栈开发 / 算法工程实习机会，欢迎随时与我联系交流！"
   
 
