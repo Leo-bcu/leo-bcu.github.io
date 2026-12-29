@@ -76,19 +76,19 @@
 
 {% if site.data.profile.wechat_qrcode %}
 <div class="modal fade" id="modal-wechat" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-sm">
-        <div class="modal-content">
-            <div class="modal-body p-0">
-                <img src="{{ site.data.profile.wechat_qrcode | relative_url }}" class="img-fluid">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content wechat-modal-content">
+            <div class="wechat-modal-qr">
+                <img src="{{ site.data.profile.wechat_qrcode | relative_url }}" alt="WeChat QR Code">
             </div>
             {% if site.data.profile.wechat_prompt %}
-            <div class="modal-body p-1">
+            <div class="wechat-modal-prompt">
                 <span class="lang-en">{{ site.data.profile.wechat_prompt }}</span>
                 <span class="lang-zh">{{ site.data.profile.wechat_prompt_zh | default: site.data.profile.wechat_prompt }}</span>
             </div>
             {% endif %}
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" data-zh="关闭">Close</button>
+            <div class="wechat-modal-footer">
+                <button type="button" class="wechat-modal-close-btn" data-dismiss="modal" data-zh="关闭">Close</button>
             </div>
         </div>
     </div>
