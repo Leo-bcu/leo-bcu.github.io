@@ -14,30 +14,13 @@
 
     <div class="px-3 px-md-4 py-3 py-md-4">
         {% if site.data.profile.bio_pillars and site.data.profile.bio_pillars.size > 0 %}
-        <div class="bio-pillars">
+        <div class="bio-prose" {% if site.data.profile.short_bio_text_justify %}style="text-align: justify;"{% endif %}>
             {% for pillar in site.data.profile.bio_pillars %}
-            {% assign accent = pillar.accent | default: "blue" %}
-            <div class="bio-pillar bio-pillar-{{ accent }}">
-                <div class="bio-pillar-icon" aria-hidden="true">
-                    <i class="{{ pillar.icon | default: 'fas fa-sparkles' }}"></i>
-                </div>
-                <div class="bio-pillar-body">
-                    <div class="bio-pillar-head">
-                        <span class="bio-pillar-label">
-                            <span class="lang-en">{{ pillar.label }}</span>
-                            <span class="lang-zh">{{ pillar.label_zh | default: pillar.label }}</span>
-                        </span>
-                        <span class="bio-pillar-badge">
-                            <span class="lang-en">{{ pillar.title }}</span>
-                            <span class="lang-zh">{{ pillar.title_zh | default: pillar.title }}</span>
-                        </span>
-                    </div>
-                    <p class="bio-pillar-desc" {% if site.data.profile.short_bio_text_justify %}style="text-align: justify;"{% endif %}>
-                        <span class="lang-en">{{ pillar.desc }}</span>
-                        <span class="lang-zh">{{ pillar.desc_zh | default: pillar.desc }}</span>
-                    </p>
-                </div>
-            </div>
+            <p class="bio-prose-item">
+                <strong class="bio-prose-lead"><span class="lang-en">{{ pillar.label }} · {{ pillar.title }}:</span><span class="lang-zh">{{ pillar.label_zh | default: pillar.label }}，我是个「{{ pillar.title_zh | default: pillar.title }}」：</span></strong>
+                <span class="lang-en">{{ pillar.desc }}</span>
+                <span class="lang-zh">{{ pillar.desc_zh | default: pillar.desc }}</span>
+            </p>
             {% endfor %}
         </div>
         {% else %}
