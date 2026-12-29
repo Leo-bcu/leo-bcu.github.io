@@ -5,7 +5,7 @@ selected:       true
 pub:            "ACM Multimedia (ACM MM) 2026"
 pub_date:       "2026"
 rank:           "CCF-A"
-status:         "accepted"
+status:         "published"
 abstract: >-
   To fill the gap on benchmark datasets for vision language models (VLM) research on underground mining safety analysis, we introduce UMSBench-v1.0. As the first multimodal VQA benchmark dataset and also the first real-synthetic image dataset on mining safety, it consists of 10,000 real-synthetic underground images and 40,000 question-answer pairs correspondingly, and covers safety reasoning, captioning, understanding and perception over 30 underground mining site types. The synthetic data are generated with newly proposed Image-to-Text-to-Image (I2T2I) mechanism based on refined LLM-driven captioning capabilities, prompting engineering and visual content generation models. Moreover, benchmarking tasks are reformulized as Single-Choice Questions (SCQs) with advanced VLMs and human experts as references to archive higher flexibility, scalability and efficiency. State-of-the-art vision language models are bench-marked and finetuned to demonstrate the dataset's effectiveness and potential application. The dataset will be released at https://github.com/BCU-AILAB/UMSBench.
 cover: /assets/images/pointphoto/benchmark.png
