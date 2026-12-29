@@ -42,10 +42,122 @@ h1, h2, h3, h4, h5, h6,
     font-weight: 400;
 }
 
-.navbar {
-    background-color: rgba(255, 255, 255, 0.6) !important;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+.navbar.site-navbar {
+    background-color: rgba(255, 255, 255, 0.86) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    box-shadow: 0 1px 10px rgba(15, 23, 42, 0.04);
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+}
+
+.site-navbar-brand {
+    color: #1e293b !important;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+    transition: color 0.15s ease;
+}
+
+.site-navbar-brand:hover {
+    color: #007bff !important;
+    text-decoration: none;
+}
+
+.site-navbar-toggler {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #334155 !important;
+    padding: 0.35rem 0.7rem;
+    border-radius: 0.5rem;
+    border: 1px solid #e2e8f0 !important;
+    background-color: #ffffff;
+}
+
+.site-navbar-toggler:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+.site-navbar-nav {
+    gap: 0.18rem;
+}
+
+.site-nav-link {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.28rem;
+    padding: 0.34rem 0.72rem !important;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #475569 !important;
+    line-height: 1.35;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.site-nav-link:hover {
+    color: #0f172a !important;
+    background-color: #f1f5f9;
+}
+
+.nav-item.active .site-nav-link {
+    color: #007bff !important;
+    background-color: #eff6ff;
+    font-weight: 600;
+}
+
+.site-nav-link-ext {
+    color: #64748b !important;
+    font-size: 0.86rem;
+}
+
+.site-nav-link-ext:hover {
+    color: #007bff !important;
+    background-color: #f8fafc;
+}
+
+.site-nav-ext-icon {
+    font-size: 0.62rem;
+    opacity: 0.7;
+    transform: translateY(-0.5px);
+}
+
+.site-nav-divider {
+    width: 1px;
+    height: 16px;
+    margin: 0 0.35rem;
+    background-color: #e2e8f0;
+    flex-shrink: 0;
+}
+
+.site-lang-item {
+    margin-left: 0.5rem;
+}
+
+@media (max-width: 575.98px) {
+    .site-navbar-nav {
+        padding-top: 0.6rem;
+        padding-bottom: 0.25rem;
+        gap: 0.15rem;
+    }
+
+    .site-nav-link {
+        width: 100%;
+        padding: 0.45rem 0.75rem !important;
+    }
+
+    .site-nav-divider {
+        width: 100%;
+        height: 1px;
+        margin: 0.35rem 0;
+    }
+
+    .site-lang-item {
+        margin-left: 0;
+        padding-top: 0.4rem;
+        padding-left: 0.2rem;
+    }
 }
 
 .inline-badge {
@@ -121,10 +233,9 @@ html.lang-zh body {
     display: inline-flex;
     align-items: center;
     padding: 2px;
-    background-color: #ffffff;
-    border: 1px solid rgba(0, 0, 0, 0.05);
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
     border-radius: 0.8rem;
-    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); /* 同 .shadow-sm */
 }
 
 .lang-btn {

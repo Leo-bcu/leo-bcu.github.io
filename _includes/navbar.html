@@ -1,18 +1,28 @@
-<nav class="navbar navbar-expand-sm navbar-light fixed-top mb-5 shadow-sm">
+<nav class="navbar navbar-expand-sm navbar-light fixed-top site-navbar">
     <div class="{% if page.container_class %}{{ page.container_class }}{% else %}container-lg{% endif %}">
-        <a class="navbar-brand"><strong><span class="lang-en">{{site.data.profile.navbar_name}}</span><span class="lang-zh">{{ site.data.profile.primary_name_zh | default: site.data.profile.navbar_name }}</span></strong></a>
-        <button class="navbar-toggler" style="font-size: 1em; padding: 0.5em;" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-            <i class="fas fa-map"></i> <span data-zh="菜单">Menu</span>
+        <a class="navbar-brand site-navbar-brand" href="{{ '/' | relative_url }}">
+            <strong><span class="lang-en">{{ site.data.profile.navbar_name }}</span><span class="lang-zh">{{ site.data.profile.primary_name_zh | default: site.data.profile.navbar_name }}</span></strong>
+        </a>
+        <button class="navbar-toggler site-navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="fas fa-bars" aria-hidden="true"></i> <span data-zh="菜单">Menu</span>
         </button>
 
         <div class="collapse navbar-collapse" id="navbarResponsive">
-            <ul class="navbar-nav ml-auto">
+            <ul class="navbar-nav ml-auto align-items-sm-center site-navbar-nav">
+                {% assign shown_ext_divider = false %}
                 {% for item in site.data.navigation.pages %}
+                    {% if item.external and shown_ext_divider == false %}
+                        {% assign shown_ext_divider = true %}
+                        <li class="site-nav-divider" aria-hidden="true"></li>
+                    {% endif %}
                 <li class="nav-item {% if item.name == page.navbar_title or include.active_page == item.name %}active{% endif %}">
-                    <a class="nav-link" {% if item.external %}href="{{ item.url }}" target="_blank" rel="noopener noreferrer"{% else %}href="{{ item.url | relative_url }}"{% endif %}><span data-zh="{{ item.name_zh | default: item.name }}">{{ item.name }}</span></a>
+                    <a class="nav-link site-nav-link {% if item.external %}site-nav-link-ext{% endif %}" {% if item.external %}href="{{ item.url }}" target="_blank" rel="noopener noreferrer"{% else %}href="{{ item.url | relative_url }}"{% endif %}>
+                        <span data-zh="{{ item.name_zh | default: item.name }}">{{ item.name }}</span>
+                        {% if item.external %}<i class="fas fa-arrow-up-right-from-square site-nav-ext-icon" aria-hidden="true"></i>{% endif %}
+                    </a>
                 </li>
                 {% endfor %}
-                <li class="nav-item d-flex align-items-center py-1">
+                <li class="nav-item site-lang-item d-flex align-items-center">
                     <div class="lang-toggle" role="group" aria-label="Language / 语言">
                         <button type="button" class="lang-btn" data-lang-set="en" aria-pressed="false">EN</button>
                         <button type="button" class="lang-btn" data-lang-set="zh" aria-pressed="false">中</button>
