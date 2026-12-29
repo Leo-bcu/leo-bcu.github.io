@@ -42,12 +42,26 @@ h1, h2, h3, h4, h5, h6,
     font-weight: 400;
 }
 
+body.bg-light {
+    background-color: #f1f5f9 !important;
+    background-image:
+        radial-gradient(at 8% 12%, rgba(56, 189, 248, 0.16) 0px, transparent 48%),
+        radial-gradient(at 92% 8%, rgba(99, 102, 241, 0.13) 0px, transparent 46%),
+        radial-gradient(at 78% 72%, rgba(14, 165, 233, 0.10) 0px, transparent 50%),
+        radial-gradient(at 18% 82%, rgba(167, 139, 250, 0.10) 0px, transparent 48%);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
 .navbar.site-navbar {
-    background-color: rgba(255, 255, 255, 0.86) !important;
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
-    box-shadow: 0 1px 10px rgba(15, 23, 42, 0.04);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.54) 100%) !important;
+    backdrop-filter: blur(26px) saturate(190%);
+    -webkit-backdrop-filter: blur(26px) saturate(190%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+        0 4px 24px rgba(15, 23, 42, 0.05),
+        0 1px 0 rgba(15, 23, 42, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
     padding-top: 0.55rem;
     padding-bottom: 0.55rem;
 }
@@ -102,8 +116,9 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .nav-item.active .site-nav-link {
-    color: #007bff !important;
-    background-color: #eff6ff;
+    color: #0066e6 !important;
+    background-color: rgba(0, 123, 255, 0.11);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 0 1px rgba(0, 123, 255, 0.14);
     font-weight: 600;
 }
 
@@ -233,8 +248,11 @@ html.lang-zh body {
     display: inline-flex;
     align-items: center;
     padding: 2px;
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background-color: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8);
     border-radius: 0.8rem;
 }
 
@@ -309,7 +327,7 @@ html.lang-zh body {
 }
 
 .project-item:hover {
-    background-color: #fafcff;
+    background-color: rgba(255, 255, 255, 0.45);
 }
 
 .project-item-inner {
@@ -1197,4 +1215,146 @@ a.project-stat-chip:hover {
         transform: none;
         transition: opacity 0.15s ease;
     }
+}
+
+/* ===== 全站液态玻璃系统 (Liquid Glass surfaces) ===== */
+.bg-white.shadow-sm.rounded-xl,
+.card.bg-white,
+article.bg-white.rounded-xl {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.56) 100%) !important;
+    backdrop-filter: blur(22px) saturate(175%);
+    -webkit-backdrop-filter: blur(22px) saturate(175%);
+    border: 1px solid rgba(255, 255, 255, 0.78) !important;
+    box-shadow:
+        0 8px 30px rgba(15, 23, 42, 0.06),
+        0 1px 2px rgba(15, 23, 42, 0.03),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .bg-white.shadow-sm.rounded-xl,
+    .card.bg-white,
+    article.bg-white.rounded-xl,
+    .navbar.site-navbar,
+    .footer.bg-white {
+        background: rgba(255, 255, 255, 0.95) !important;
+    }
+}
+
+.border-bottom.border-gray {
+    border-bottom-color: rgba(15, 23, 42, 0.07) !important;
+}
+
+.exp-panel + .exp-panel {
+    border-top-color: rgba(15, 23, 42, 0.07);
+}
+
+@media (min-width: 992px) {
+    .exp-panel + .exp-panel {
+        border-left-color: rgba(15, 23, 42, 0.07);
+    }
+}
+
+.bio-seeking-banner {
+    background: linear-gradient(135deg, rgba(239, 246, 255, 0.78) 0%, rgba(219, 234, 254, 0.48) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-color: rgba(147, 197, 253, 0.55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.profile-avatar-wrap {
+    background-color: rgba(255, 255, 255, 0.8);
+    border-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.profile-mini-socials {
+    border-top-color: rgba(15, 23, 42, 0.07);
+}
+
+.profile-social-btn {
+    background-color: rgba(255, 255, 255, 0.62);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-color: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.profile-social-btn:hover {
+    background-color: rgba(239, 246, 255, 0.88);
+    border-color: rgba(147, 197, 253, 0.7);
+}
+
+.project-tag {
+    background-color: rgba(241, 245, 249, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.project-btn-code,
+.project-btn-secondary {
+    background-color: rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-color: rgba(203, 213, 225, 0.8);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.wechat-modal-content {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.64) 100%);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    box-shadow:
+        0 24px 60px rgba(15, 23, 42, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.wechat-modal-close-btn {
+    background-color: rgba(255, 255, 255, 0.68);
+    border-color: rgba(203, 213, 225, 0.75);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.modal-backdrop.show {
+    background-color: rgba(15, 23, 42, 0.28);
+    opacity: 1;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+#navbar-year .nav-link {
+    padding: 0.38rem 0.85rem;
+    margin-bottom: 0.25rem;
+    border-radius: 0.65rem;
+    color: #475569;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#navbar-year .nav-link:hover {
+    color: #0f172a;
+    background-color: rgba(255, 255, 255, 0.52);
+}
+
+#navbar-year .nav-link.active {
+    color: #0066e6;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(239, 246, 255, 0.78) 100%);
+    font-weight: 700;
+    box-shadow:
+        0 4px 14px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 0 0 1px rgba(0, 123, 255, 0.15);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.footer.bg-white {
+    background: rgba(255, 255, 255, 0.52) !important;
+    backdrop-filter: blur(20px) saturate(170%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    border-top: 1px solid rgba(255, 255, 255, 0.75) !important;
+    box-shadow: inset 0 1px 0 rgba(15, 23, 42, 0.04);
 }
