@@ -1,75 +1,130 @@
-<div class="row mt-3">
-    <div class="col">
-        <div class="card border-0 shadow-sm bg-white">
-            <div class="card-body p-4">
-                <div class="row" data-masonry='{"percentPosition": true }'>
-                    {% if site.data.profile.education %}
-                    <div class="col-lg-6">
-                        <div class="mx-2 my-1">
-                            <h6><span data-zh="教育经历">Education</span></h6>
-                            <ul class="list-unstyled mb-1">
-                                {% for item in site.data.profile.education %}
-                                <li class="media mb-1">
-                                    <img src="{{ item.logo | relative_url }}" alt="{{ item.name }}" style="width: 18px;" class="mr-1 mt-1">
-                                    <div class="media-body">
-                                        <div><span class="lang-en">{{ item.name }}</span><span class="lang-zh">{{ item.name_zh | default: item.name }}</span></div>
-                                        <div class="small">{{ item.dept }}</div>
-                                        <div class="small d-flex">
-                                            <div><span class="lang-en">{{ item.position }}</span><span class="lang-zh">{{ item.position_zh | default: item.position }}</span></div>
-                                            <div class="mt-auto ml-auto no-break"><em><span class="lang-en">{{ item.date }}</span><span class="lang-zh">{{ item.date_zh | default: item.date }}</span></em></div>
-                                        </div>
-                                    </div>
-                                </li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                    </div>
-                    {% endif %}
-
-                    {% if site.data.profile.experience %}
-                    <div class="col-lg-6">
-                        <div class="mx-2 my-1">
-                            <h6>Experience</h6>
-                            <ul class="list-unstyled mb-1">
-                                {% for item in site.data.profile.experience %}
-                                <li class="media mb-1">
-                                    <img src="{{ item.logo | relative_url }}" alt="{{ item.name }}" style="width: 18px;" class="mr-1 mt-1">
-                                    <div class="media-body">
-                                        <div>{{ item.name }}</div>
-                                        <div class="small">{{ item.dept }}</div>
-                                        <div class="small d-flex">
-                                            <div>{{ item.position }}</div>
-                                            <div class="mt-auto ml-auto no-break"><em><span class="lang-en">{{ item.date }}</span><span class="lang-zh">{{ item.date_zh | default: item.date }}</span></em></div>
-                                        </div>
-                                    </div>
-                                </li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                    </div>
-                    {% endif %}
-
-                    {% if site.data.profile.awards %}
-                    <div class="col-lg-6">
-                        <div class="mx-2 my-1">
-                            <h6><span data-zh="荣誉奖项">Honors &amp; Awards</span></h6>
-                            <ul class="list small pl-3 mb-1">
-                                {% for item in site.data.profile.awards %}
-                                <li>
-                                    <div class="d-flex">
-                                        <div><span class="lang-en">{{ item.name }}</span><span class="lang-zh">{{ item.name_zh | default: item.name }}</span></div>
-                                        <div class="ml-auto mt-auto no-break"><em>{{ item.date }}</em></div>
-                                    </div>
-                                </li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                    </div>
-                    {% endif %}
-
-                </div>
-
+<div class="my-3 p-0 bg-white shadow-sm rounded-xl overflow-hidden exp-card">
+    <div class="exp-grid">
+        {% if site.data.profile.education %}
+        <section class="exp-panel">
+            <div class="d-flex align-items-center justify-content-between border-bottom border-gray px-3 px-md-4 py-3">
+                <h6 class="mb-0 project-card-heading">
+                    <i class="fas fa-graduation-cap section-heading-icon"></i>
+                    <span data-zh="教育经历">Education</span>
+                </h6>
             </div>
-        </div>
+            <div class="px-3 px-md-4 py-3">
+                <ul class="list-unstyled mb-0 edu-list">
+                    {% for item in site.data.profile.education %}
+                    <li class="edu-item">
+                        {% if item.logo %}
+                        <div class="edu-logo-box">
+                            <img src="{{ item.logo | relative_url }}" alt="{{ item.name }}" class="edu-logo-img">
+                        </div>
+                        {% endif %}
+                        <div class="edu-body">
+                            <div class="edu-top-row">
+                                <span class="edu-school">
+                                    <span class="lang-en">{{ item.name }}</span>
+                                    <span class="lang-zh">{{ item.name_zh | default: item.name }}</span>
+                                </span>
+                                {% if item.date or item.date_zh %}
+                                <span class="exp-date-pill">
+                                    <span class="lang-en">{{ item.date }}</span>
+                                    <span class="lang-zh">{{ item.date_zh | default: item.date }}</span>
+                                </span>
+                                {% endif %}
+                            </div>
+                            {% if item.position or item.position_zh %}
+                            <div class="edu-degree">
+                                <span class="lang-en">{{ item.position }}</span>
+                                <span class="lang-zh">{{ item.position_zh | default: item.position }}</span>
+                            </div>
+                            {% endif %}
+                            {% if item.dept or item.dept_zh %}
+                            <div class="edu-dept">
+                                <span class="lang-en">{{ item.dept }}</span>
+                                <span class="lang-zh">{{ item.dept_zh | default: item.dept }}</span>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+        {% endif %}
+
+        {% if site.data.profile.experience %}
+        <section class="exp-panel">
+            <div class="d-flex align-items-center justify-content-between border-bottom border-gray px-3 px-md-4 py-3">
+                <h6 class="mb-0 project-card-heading">
+                    <i class="fas fa-briefcase section-heading-icon"></i>
+                    <span data-zh="实习 / 工作经历">Experience</span>
+                </h6>
+            </div>
+            <div class="px-3 px-md-4 py-3">
+                <ul class="list-unstyled mb-0 edu-list">
+                    {% for item in site.data.profile.experience %}
+                    <li class="edu-item">
+                        {% if item.logo %}
+                        <div class="edu-logo-box">
+                            <img src="{{ item.logo | relative_url }}" alt="{{ item.name }}" class="edu-logo-img">
+                        </div>
+                        {% endif %}
+                        <div class="edu-body">
+                            <div class="edu-top-row">
+                                <span class="edu-school">
+                                    <span class="lang-en">{{ item.name }}</span>
+                                    <span class="lang-zh">{{ item.name_zh | default: item.name }}</span>
+                                </span>
+                                {% if item.date or item.date_zh %}
+                                <span class="exp-date-pill">
+                                    <span class="lang-en">{{ item.date }}</span>
+                                    <span class="lang-zh">{{ item.date_zh | default: item.date }}</span>
+                                </span>
+                                {% endif %}
+                            </div>
+                            {% if item.position or item.position_zh %}
+                            <div class="edu-degree">
+                                <span class="lang-en">{{ item.position }}</span>
+                                <span class="lang-zh">{{ item.position_zh | default: item.position }}</span>
+                            </div>
+                            {% endif %}
+                            {% if item.dept or item.dept_zh %}
+                            <div class="edu-dept">
+                                <span class="lang-en">{{ item.dept }}</span>
+                                <span class="lang-zh">{{ item.dept_zh | default: item.dept }}</span>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+        {% endif %}
+
+        {% if site.data.profile.awards %}
+        <section class="exp-panel">
+            <div class="d-flex align-items-center justify-content-between border-bottom border-gray px-3 px-md-4 py-3">
+                <h6 class="mb-0 project-card-heading">
+                    <i class="fas fa-trophy section-heading-icon"></i>
+                    <span data-zh="荣誉奖项">Honors &amp; Awards</span>
+                </h6>
+            </div>
+            <div class="px-3 px-md-4 py-3">
+                <ul class="list-unstyled mb-0 award-list">
+                    {% for item in site.data.profile.awards %}
+                    <li class="award-item">
+                        <i class="fas fa-award award-icon" aria-hidden="true"></i>
+                        <span class="award-name">
+                            <span class="lang-en">{{ item.name }}</span>
+                            <span class="lang-zh">{{ item.name_zh | default: item.name }}</span>
+                        </span>
+                        {% if item.date %}
+                        <span class="exp-date-pill award-date">{{ item.date }}</span>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+        {% endif %}
     </div>
 </div>

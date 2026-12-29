@@ -1,26 +1,54 @@
 <div class="mt-3 d-md-none"></div>
-<div class="row">
-    <div class="col">
-        <div class="card border-0 shadow-sm bg-white">
-            <div class="card-body p-4">
-                <div class="row px-3 pt-3">
-                    <div class="col h3">
-                        <span data-zh="关于我">About Me</span>
-                    </div>
-                </div>
-                <div class="row p-3">
-                    <div class="col">
-                        <div class="text-profile-bio mt-0" {% if site.data.profile.short_bio_text_justify %}style="text-align: justify;"{% endif %}>
-                            <div class="lang-en">{{ site.data.profile.short_bio }}</div>
-                            <div class="lang-zh">{{ site.data.profile.short_bio_zh | default: site.data.profile.short_bio }}</div>
-                        </div>
-                        {% if site.data.profile.cv_link %}
-                            <a target="_blank" href="{{ site.data.profile.cv_link | relative_url }}"><i class="fas fa-file-alt"></i> <span data-zh="个人简历">Curriculum Vitae</span></a> <br/>
-                        {% endif %}
-                    </div>
-        
-                </div>
+<div class="mb-3 p-0 bg-white shadow-sm rounded-xl overflow-hidden profile-bio-card">
+    <div class="d-flex align-items-center justify-content-between border-bottom border-gray px-3 px-md-4 py-3">
+        <h6 class="mb-0 project-card-heading">
+            <i class="fas fa-user section-heading-icon"></i>
+            <span data-zh="关于我">About Me</span>
+        </h6>
+        {% if site.data.profile.cv_link %}
+        <a class="project-view-all" target="_blank" href="{{ site.data.profile.cv_link | relative_url }}">
+            <i class="fas fa-file-alt mr-1"></i><span data-zh="个人简历">CV</span> <i class="fas fa-angle-double-right"></i>
+        </a>
+        {% endif %}
+    </div>
+
+    <div class="px-3 px-md-4 py-3 py-md-4">
+        <div class="text-profile-bio bio-content" {% if site.data.profile.short_bio_text_justify %}style="text-align: justify;"{% endif %}>
+            <div class="lang-en">{{ site.data.profile.short_bio }}</div>
+            <div class="lang-zh">{{ site.data.profile.short_bio_zh | default: site.data.profile.short_bio }}</div>
+        </div>
+
+        {% if site.data.profile.bio_tags and site.data.profile.bio_tags.size > 0 %}
+        <div class="project-tags bio-tags">
+            {% for tag in site.data.profile.bio_tags %}
+            <span class="project-tag">
+                {% if tag.en or tag.zh %}
+                <span class="lang-en">{{ tag.en | default: tag.zh }}</span>
+                <span class="lang-zh">{{ tag.zh | default: tag.en }}</span>
+                {% else %}
+                {{ tag }}
+                {% endif %}
+            </span>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if site.data.profile.seeking or site.data.profile.seeking_zh %}
+        <div class="bio-seeking-banner">
+            <div class="bio-seeking-text">
+                <span class="project-status-dot bio-seeking-dot" aria-hidden="true"></span>
+                <span>
+                    <span class="lang-en">{{ site.data.profile.seeking }}</span>
+                    <span class="lang-zh">{{ site.data.profile.seeking_zh | default: site.data.profile.seeking }}</span>
+                </span>
             </div>
-        </div>        
+            {% if site.data.profile.email %}
+            <a class="bio-contact-btn" href="mailto:{{ site.data.profile.email | encode_email }}">
+                <i class="fas fa-envelope"></i>
+                <span data-zh="联系我">Contact</span>
+            </a>
+            {% endif %}
+        </div>
+        {% endif %}
     </div>
 </div>

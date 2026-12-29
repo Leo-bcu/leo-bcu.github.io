@@ -25,25 +25,32 @@ wechat_prompt_zh: 添加微信时，请告诉我您的<strong>姓名</strong>和
 short_bio_text_justify: false
 short_bio: >-
   <p>
-    My research focuses on computer vision and large multimodal models; I have played a key role in leading major research initiatives and producing high-quality academic outputs. I possess strong engineering implementation skills and experience in backend development (including database management), enabling me to handle the full R&D lifecycle—from preliminary algorithm research and model compression to full-stack system development and deployment. 
+    My research focuses on computer vision and large multimodal models. I have led key research initiatives from algorithm design and model compression to full-stack system implementation and deployment, backed by solid backend and database engineering experience.
   </p>
   <p>
-    I demonstrate exceptional resilience under pressure and a goal-oriented mindset, having led teams to victory in competitions and secured municipal-level honors on multiple occasions. During my studies, I served as a graduate class monitor, honing excellent skills in cross-functional collaboration and interpersonal communication; I was also recognized as an "Annual Honoree" by the department's Party branch, combining a solid technical foundation with a strategic perspective on team coordination. 
-  </p>
-  <p>
-    I am currently seeking an internship in AI development or algorithm engineering to further enhance my skills and experience. If you are interested in my profile, please feel free to contact me. Thank you! 
+    I thrive under pressure with a goal-oriented mindset, having led teams to multiple municipal-level competition awards. Serving as graduate class monitor sharpened my cross-functional coordination and communication skills, and I was recognized as an "Annual Honoree" by the department's Party branch.
   </p>
 
 short_bio_zh: >-
   <p>
-    研究方向为计算机视觉与多模态大模型，以核心骨干身份主导多项科研攻坚并产出高水平学术成果。具备扎实的工程落地能力及数据库等后端开发经验，能够胜任从算法预研、模型压缩到全栈系统开发与部署的全链路研发工作。
+    研究方向为计算机视觉与多模态大模型，以核心骨干身份主导多项科研攻坚并产出高水平学术成果。具备扎实的工程落地及数据库等后端开发经验，能够胜任从算法预研、模型压缩到全栈系统开发与部署的全链路研发工作。
   </p>
   <p>
-    具备极致的抗压能力与目标导向思维，多次以项目负责人身份带队参赛并斩获市级荣誉。在校期间长期担任研究生班长，具有出色的多方协同与人际沟通能力，曾获院党支部“年度表彰人物”称号，兼具扎实的技术基础与优秀的团队统筹视野。
+    具备较强的抗压能力与目标导向思维，多次以项目负责人身份带队参赛并斩获市级荣誉。在校期间长期担任研究生班长，具备出色的多方协同与沟通统筹能力，曾获院党支部“年度表彰人物”称号。
   </p>
-  <p>
-    <strong>我正在寻找AI开发/算法实习岗，以提升我的技能和经验。如果您对我感兴趣，欢迎与我联系。谢谢！</strong>
-  </p>
+
+bio_tags:
+  - en: Computer Vision
+    zh: 计算机视觉
+  - en: Multimodal LLMs
+    zh: 多模态大模型
+  - en: Algorithm Engineering
+    zh: 算法工程
+  - en: Full-Stack Systems
+    zh: 全栈系统研发
+
+seeking: "Currently seeking AI Development / Algorithm Engineering internships. Feel free to reach out!"
+seeking_zh: "目前正在寻找 AI 开发 / 算法工程实习机会，欢迎随时与我联系交流！"
   
 
 portrait_url: /assets/images/photos/headshot.png
@@ -54,21 +61,19 @@ education:
 - name: Beijing City University
   name_zh: 北京城市学院
   logo: /assets/images/badges/bcu.png
-  position: >- 
-    School of Information Technology  <br/>
-    Computer Science  M.S. Student 
-  position_zh: >- 
-    信息学部  <br/>
-    计算机技术  硕士
-  date: Sep. 2025 - present
-  date_zh: 2025年9月 至今
+  dept: School of Information Technology
+  dept_zh: 信息学部
+  position: M.S. in Computer Science
+  position_zh: 计算机技术 · 硕士
+  date: Sep. 2025 - Present
+  date_zh: 2025.09 – 至今
 - name: Shandong University of Technology
   name_zh: 山东理工大学
   logo: /assets/images/badges/sdut.png
   position: B.S. in Software Engineering
-  position_zh: 软件工程专业 学士
+  position_zh: 软件工程 · 学士
   date: Sep. 2020 - Jun. 2024
-  date_zh: 2020年9月 - 2024年6月
+  date_zh: 2020.09 – 2024.06
 
 # experience:
 # - name: Peking University
