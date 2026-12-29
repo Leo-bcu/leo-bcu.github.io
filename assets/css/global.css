@@ -905,3 +905,97 @@ a.project-stat-chip:hover {
 .award-date {
     margin-top: 0.08rem;
 }
+
+/* ===== 左侧个人资料卡片 (Profile sidebar card) ===== */
+.profile-sidebar-sticky {
+    top: 80px;
+}
+
+.profile-avatar-wrap {
+    width: 118px;
+    height: 118px;
+    margin: 0 auto 0.9rem;
+    border-radius: 50%;
+    padding: 3px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.profile-avatar-wrap .profile-avatar-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+.profile-mini-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #1e293b;
+    margin-bottom: 0.2rem;
+}
+
+.profile-mini-role {
+    font-size: 0.84rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: #475569;
+    margin-bottom: 0.2rem;
+}
+
+.profile-mini-email-wrap {
+    margin-bottom: 0.8rem;
+}
+
+.profile-mini-email {
+    font-size: 0.78rem;
+    color: #64748b;
+    text-decoration: none;
+    transition: color 0.15s ease;
+    word-break: break-all;
+}
+
+.profile-mini-email:hover {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.profile-mini-socials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #e9ecef;
+}
+
+.profile-social-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    font-size: 0.95rem;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.profile-social-btn:hover {
+    color: #007bff;
+    border-color: #bfdbfe;
+    background-color: #eff6ff;
+    text-decoration: none;
+}
