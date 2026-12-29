@@ -39,4 +39,10 @@ $(function () {
     $(".lazy").on("load", function () {
         $grid.masonry('layout');
     });
+
+    $(document).on("click", ".pub-abstract-toggle", function () {
+        var $wrap = $(this).closest(".pub-abstract-wrap");
+        var expanded = $wrap.toggleClass("is-expanded").hasClass("is-expanded");
+        $(this).attr("aria-expanded", expanded ? "true" : "false");
+    });
 })

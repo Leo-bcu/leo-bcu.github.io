@@ -1,66 +1,250 @@
 {% assign item = include.item %}
-<div class="d-none d-md-block">
-    <div class="row no-gutters {% unless include.hide_bottom_border %}border-bottom{% endunless %} border-gray">
-        <div class="col-md-3 col-xl-2 mb-md-0 p-md-3">
-            {%- if item.cover -%}
-            <img data-src="{{ item.cover | relative_url }}" alt="{{ item.title }}" class="lazy w-100 rounded-sm" src="{{ '/assets/images/empty_300x200.png' | relative_url }}">
-            {%- else -%}
-            <svg class="bubble-visual-hash lazy w-100 rounded-sm" data-bubble-visual-hash="{{ item.id }}" viewBox="0 0 300 200"></svg>
-            {%- endif -%}
+
+{%- comment -%} Resolve primary clickable URL (prefer Paper / PDF / DOI / arXiv / Project over Code) {%- endcomment -%}
+{% assign primary_url = nil %}
+{% assign fallback_url = nil %}
+{% assign valid_link_count = 0 %}
+{% for link in item.links %}
+    {% assign link_key = link[0] | downcase | strip %}
+    {% if link[1].url %}
+        {% assign candidate_url = link[1].url | append: "" %}
+    {% else %}
+        {% assign candidate_url = link[1] | append: "" %}
+    {% endif %}
+    {% if candidate_url contains "://" or candidate_url contains "/" %}
+        {% assign valid_link_count = valid_link_count | plus: 1 %}
+        {% if fallback_url == nil %}
+            {% assign fallback_url = candidate_url %}
+        {% endif %}
+        {% if primary_url == nil %}
+            {% if link[1].primary or link_key == "paper" or link_key == "pdf" or link_key == "doi" or link_key == "arxiv" or link_key == "project" or link_key == "demo" or link_key == "website" %}
+                {% assign primary_url = candidate_url %}
+            {% endif %}
+        {% endif %}
+    {% endif %}
+{% endfor %}
+{% if primary_url == nil %}
+    {% assign primary_url = fallback_url %}
+{% endif %}
+
+{% assign cover_fit = item.cover_fit | default: "contain" %}
+
+<article class="project-item pub-item {% unless include.hide_bottom_border %}border-bottom border-gray{% endunless %} {% if include.first %}project-item-first{% endif %} {% if include.last %}project-item-last{% endif %}">
+    <div class="project-item-inner">
+        <div class="project-cover-col">
+            {% if primary_url %}
+            <a class="project-cover-frame pub-cover-frame project-cover-link {% if cover_fit == 'cover' %}pub-cover-fit-cover{% endif %}" href="{{ primary_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ item.title }}">
+            {% else %}
+            <div class="project-cover-frame pub-cover-frame {% if cover_fit == 'cover' %}pub-cover-fit-cover{% endif %}">
+            {% endif %}
+                {%- if item.cover -%}
+                <img src="{{ item.cover | relative_url }}" alt="{{ item.title }}" loading="lazy" class="pub-cover-img">
+                {%- else -%}
+                <svg class="bubble-visual-hash pub-cover-img pub-cover-placeholder" data-bubble-visual-hash="{{ item.id }}" viewBox="0 0 320 180"></svg>
+                {%- endif -%}
+                {% if primary_url %}
+                <span class="project-cover-badge">
+                    <i class="fas fa-arrow-up-right-from-square"></i>
+                    <span class="lang-en">View</span>
+                    <span class="lang-zh">查看</span>
+                </span>
+                {% endif %}
+            {% if primary_url %}
+            </a>
+            {% else %}
+            </div>
+            {% endif %}
         </div>
-        <div class="col-md-9 col-xl-10 p-3 pl-md-0">
-            <h5 class="mt-0 mb-1 font-weight-normal">{{ item.title }}</h5>
-            <p class="mt-0 mb-0 small">{% include widgets/author_list.html authors=item.authors %}</p>
-            <p class="mt-0 mb-0 small">{{item.pub_pre}}<i>{{ item.pub }}</i>{{ item.pub_post }} {{ item.pub_date }} {{ item.pub_last }} <span data-semantic-scholar-id="{{ item.semantic_scholar_id }}"></span></p>
+
+        <div class="project-body-col">
+            <div class="project-header">
+                <h5 class="project-title">
+                    {% if primary_url %}
+                    <a href="{{ primary_url }}" target="_blank" rel="noopener noreferrer">
+                        {{ item.title }}
+                    </a>
+                    {% else %}
+                    {{ item.title }}
+                    {% endif %}
+                </h5>
+                {% assign status_key = item.status | downcase | strip %}
+                {% if status_key == "accepted" or status_key == "accept" %}
+                <span class="project-status pub-status-accepted">
+                    <i class="fas fa-check-circle"></i>
+                    <span class="lang-en">Accepted</span>
+                    <span class="lang-zh">已录用</span>
+                </span>
+                {% elsif status_key == "published" %}
+                <span class="project-status project-status-done">
+                    <i class="fas fa-book-open"></i>
+                    <span class="lang-en">Published</span>
+                    <span class="lang-zh">已发表</span>
+                </span>
+                {% elsif status_key == "preprint" or status_key == "arxiv" %}
+                <span class="project-status project-status-ongoing">
+                    <span class="lang-en">Preprint</span>
+                    <span class="lang-zh">预印本</span>
+                </span>
+                {% elsif status_key == "under_review" or status_key == "review" %}
+                <span class="project-status project-status-archived">
+                    <span class="lang-en">Under Review</span>
+                    <span class="lang-zh">审稿中</span>
+                </span>
+                {% elsif item.pub_last %}
+                <span class="project-status-legacy">{{ item.pub_last }}</span>
+                {% endif %}
+            </div>
+
+            <p class="pub-authors">{% include widgets/author_list.html authors=item.authors %}</p>
+
+            <div class="project-meta pub-meta">
+                {% if item.pub or item.pub_date %}
+                <span class="project-meta-text pub-venue-text">
+                    <i class="fas fa-graduation-cap pub-venue-icon" aria-hidden="true"></i>
+                    <span>
+                        {{ item.pub_pre }}{{ item.pub }}{{ item.pub_post }}{% if item.pub and item.pub_date %}<span class="project-meta-sep">·</span>{% endif %}{{ item.pub_date }}
+                    </span>
+                </span>
+                {% endif %}
+                {% if item.rank %}
+                <span class="pub-rank-chip">{{ item.rank }}</span>
+                {% endif %}
+                {% if item.semantic_scholar_id %}
+                <span class="pub-cite-slot" data-semantic-scholar-id="{{ item.semantic_scholar_id }}"></span>
+                {% endif %}
+            </div>
+
             {% if item.tldr %}
-            <p class="mt-0 mb-0 small"><strong>TLDR:</strong> {{ item.tldr }}</p>
+            <p class="pub-tldr"><strong>TLDR:</strong> {{ item.tldr }}</p>
             {% endif %}
-            <p class="mt-0 mb-0 small text-muted">{{ item.abstract }}</p>
+
+            {% if item.abstract %}
+            {% assign is_long_abstract = false %}
+            {% if item.abstract.size > 210 %}
+                {% assign is_long_abstract = true %}
+            {% endif %}
+            <div class="pub-abstract-wrap {% if is_long_abstract %}is-collapsible{% endif %}">
+                <p class="project-desc pub-abstract {% if is_long_abstract %}pub-abstract-clamped{% endif %}">{{ item.abstract }}</p>
+                {% if is_long_abstract %}
+                <button type="button" class="pub-abstract-toggle" aria-expanded="false">
+                    <span class="toggle-more">
+                        <span class="lang-en">Show full abstract</span>
+                        <span class="lang-zh">展开摘要</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </span>
+                    <span class="toggle-less">
+                        <span class="lang-en">Collapse</span>
+                        <span class="lang-zh">收起摘要</span>
+                        <i class="fas fa-chevron-up"></i>
+                    </span>
+                </button>
+                {% endif %}
+            </div>
+            {% endif %}
+
             {% if item.keywords %}
-            <p class="mt-0 mb-0 small text-muted"><em>Keywords:</em> {{ item.keywords }}</p>
-            {% endif %}
-            
-            <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
-                {% for link in item.links %}
-                {% if link[1].url %}
-                <a target="{{ link[1]['target'] }}" href="{{ link[1]['url'] }}">[{{ link[0] }}]</a>
-                {% else %}
-                <a target="_blank" href="{{ link[1] }}">[{{ link[0] }}]</a>
+            <div class="project-tags">
+                {% assign kw_list = item.keywords | split: "," %}
+                {% for kw in kw_list %}
+                {% assign kw_clean = kw | strip %}
+                {% if kw_clean != "" %}
+                <span class="project-tag">{{ kw_clean }}</span>
                 {% endif %}
                 {% endfor %}
-            </p>
-
-        </div>
-    </div>
-</div>
-
-<div class="row no-gutters d-md-none {% unless include.hide_bottom_border %}border-bottom{% endunless %} border-gray {% if include.first %}rounded-xl-top{% endif %} {% if include.last %}rounded-xl-bottom{% endif %} {% if item.cover %}lazy{% endif %}" data-src="{{ item.cover | relative_url }}">
-    <div class="w-100 {% if include.first %}rounded-xl-top{% endif %} {% if include.last %}rounded-xl-bottom{% endif %}" style="background-color: rgba(255,255,255,0.9);">
-        <div class="d-flex align-items-start flex-column py-3 px-4">
-            <div class="mb-auto"></div>
-            <div>
-                <h5 class="mt-0 mb-1 font-weight-normal">{{ item.title }}</h5>
-                <p class="mt-0 mb-0 small">{% include widgets/author_list.html authors=item.authors %}</p>
-                <p class="mt-0 mb-0 small">{{item.pub_pre}}<i>{{ item.pub }}</i>{{ item.pub_post }} {{ item.pub_date }} {{ item.pub_last }} <span data-semantic-scholar-id="{{ item.semantic_scholar_id }}"></span></p>
-                {% if item.tldr %}
-                <p class="mt-0 mb-0 small"><strong>TLDR:</strong> {{ item.tldr }}</p>
-                {% endif %}
-                <p class="mt-0 mb-0 small text-muted">{{ item.abstract }}</p>
-                {% if item.keywords %}
-                <p class="mt-0 mb-0 small text-muted"><em>Keywords:</em> {{ item.keywords }}</p>
-                {% endif %}
-                
-                <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
-                    {% for link in item.links %}
-                    {% if link[1].url %}
-                    <a target="{{ link[1]['target'] }}" href="{{ link[1]['url'] }}">[{{ link[0] }}]</a>
-                    {% else %}
-                    <a target="_blank" href="{{ link[1] }}">[{{ link[0] }}]</a>
-                    {% endif %}
-                    {% endfor %}
-                </p>
             </div>
+            {% endif %}
+
+            {% if item.links %}
+            <div class="project-actions">
+                {% for link in item.links %}
+                    {% assign link_key = link[0] | downcase | strip %}
+                    {% if link[1].url %}
+                        {% assign link_url = link[1].url | append: "" %}
+                        {% assign link_target = link[1].target | default: "_blank" %}
+                        {% assign custom_label = link[1].label %}
+                        {% assign custom_label_zh = link[1].label_zh %}
+                        {% assign custom_primary = link[1].primary %}
+                    {% else %}
+                        {% assign link_url = link[1] | append: "" %}
+                        {% assign link_target = "_blank" %}
+                        {% assign custom_label = nil %}
+                        {% assign custom_label_zh = nil %}
+                        {% assign custom_primary = nil %}
+                    {% endif %}
+
+                    {% if link_url contains "://" or link_url contains "/" %}
+                        {% assign btn_class = "project-btn project-btn-secondary" %}
+                        {% assign btn_icon = "fas fa-link" %}
+                        {% assign label_en = link[0] %}
+                        {% assign label_zh = link[0] %}
+                        {% assign show_ext = true %}
+
+                        {% if link_key == "paper" or link_key == "doi" %}
+                            {% assign btn_class = "project-btn project-btn-primary" %}
+                            {% assign btn_icon = "fas fa-file-lines" %}
+                            {% assign label_en = "Read Paper" %}
+                            {% assign label_zh = "查看论文" %}
+                        {% elsif link_key == "pdf" %}
+                            {% assign btn_class = "project-btn project-btn-primary" %}
+                            {% assign btn_icon = "fas fa-file-pdf" %}
+                            {% assign label_en = "PDF" %}
+                            {% assign label_zh = "下载 PDF" %}
+                        {% elsif link_key == "arxiv" %}
+                            {% assign btn_class = "project-btn project-btn-primary" %}
+                            {% assign btn_icon = "fas fa-book-open" %}
+                            {% assign label_en = "arXiv" %}
+                            {% assign label_zh = "arXiv 预印本" %}
+                        {% elsif link_key == "code" or link_key == "github" or link_key == "repo" %}
+                            {% if valid_link_count == 1 or link_url == primary_url %}
+                                {% assign btn_class = "project-btn project-btn-primary" %}
+                            {% else %}
+                                {% assign btn_class = "project-btn project-btn-code" %}
+                            {% endif %}
+                            {% assign btn_icon = "fab fa-github" %}
+                            {% assign label_en = "GitHub" %}
+                            {% assign label_zh = "GitHub 源码" %}
+                            {% assign show_ext = false %}
+                        {% elsif link_key == "dataset" or link_key == "data" or link_key == "huggingface" %}
+                            {% assign btn_icon = "fas fa-database" %}
+                            {% assign label_en = "Dataset" %}
+                            {% assign label_zh = "数据集" %}
+                        {% elsif link_key == "project" or link_key == "website" or link_key == "demo" %}
+                            {% assign btn_class = "project-btn project-btn-secondary" %}
+                            {% assign btn_icon = "fas fa-globe" %}
+                            {% assign label_en = link[0] %}
+                            {% assign label_zh = "项目主页" %}
+                        {% elsif link_key == "video" or link_key == "bilibili" or link_key == "youtube" %}
+                            {% assign btn_icon = "fas fa-play-circle" %}
+                            {% assign label_en = link[0] %}
+                            {% assign label_zh = "演示视频" %}
+                        {% elsif link_key == "slides" or link_key == "poster" %}
+                            {% assign btn_icon = "fas fa-presentation-screen" %}
+                            {% assign label_en = link[0] %}
+                            {% assign label_zh = link[0] %}
+                        {% endif %}
+
+                        {% if custom_primary %}
+                            {% assign btn_class = "project-btn project-btn-primary" %}
+                        {% endif %}
+                        {% if custom_label %}
+                            {% assign label_en = custom_label %}
+                        {% endif %}
+                        {% if custom_label_zh %}
+                            {% assign label_zh = custom_label_zh %}
+                        {% endif %}
+
+                        <a class="{{ btn_class }}" target="{{ link_target }}" rel="noopener noreferrer" href="{{ link_url }}">
+                            <i class="{{ btn_icon }}"></i>
+                            <span class="lang-en">{{ label_en }}</span>
+                            <span class="lang-zh">{{ label_zh }}</span>
+                            {% if show_ext %}
+                            <i class="fas fa-arrow-up-right-from-square project-btn-ext" aria-hidden="true"></i>
+                            {% endif %}
+                        </a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
         </div>
     </div>
-
-</div>
+</article>
